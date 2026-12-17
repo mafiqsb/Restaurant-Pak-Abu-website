@@ -1,14 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  html {
+    @apply scroll-smooth font-body;
+  }
 
-html {
-  font-family: 'Noto Sans JP', sans-serif;
-}
+  body {
+    @apply m-0 bg-paper text-ink;
+    background-image: radial-gradient(
+      rgba(120, 95, 60, 0.06) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
 
-body {
-  margin: 0;
-  background-color: #3f3f3f;
+  ::selection {
+    @apply bg-green text-paper;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  button {
+    @apply font-body;
+  }
 }

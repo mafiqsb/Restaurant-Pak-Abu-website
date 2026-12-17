@@ -1,31 +1,28 @@
-import { useState } from 'react';
-
 import Header from './components/Layout/Header';
-import Meals from './components/Meals/Meals';
-import Cart from './components/Cart/Cart';
-import CartProvider from './store/CartProvider';
+import Story from './components/sections/Story';
+import Marquee from './components/sections/Marquee';
+import Signature from './components/sections/Signature';
+import Menu from './components/sections/Menu';
+import Gallery from './components/sections/Gallery';
+import Visit from './components/sections/Visit';
 import Footer from './components/Layout/Footer/Footer';
+import FloatingButtons from './components/UI/FloatingButtons';
 
 function App() {
-  const [cartIsShown, setCartIsShown] = useState(false);
-
-  const showCartHandler = () => {
-    setCartIsShown(true);
-  };
-
-  const hideCartHandler = () => {
-    setCartIsShown(false);
-  };
-
   return (
-    <CartProvider>
-      {cartIsShown && <Cart onClose={hideCartHandler} />}
-      <Header onShowCart={showCartHandler} />
+    <>
+      <Header />
       <main>
-        <Meals />
-        <Footer />
+        <Story />
+        <Marquee />
+        <Signature />
+        <Menu />
+        <Gallery />
+        <Visit />
       </main>
-    </CartProvider>
+      <Footer />
+      <FloatingButtons />
+    </>
   );
 }
 
