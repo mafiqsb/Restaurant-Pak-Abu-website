@@ -29,7 +29,7 @@ const FloatingButtons = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp kami"
-        className="fixed bottom-5 right-5 z-20 inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold bg-green text-paper shadow-[0_14px_35px_-12px_rgba(22,52,42,0.7)] transition-transform duration-300 hover:scale-110"
+        className="fixed bottom-5 right-5 z-20 inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold bg-green text-paper shadow-[0_14px_35px_-12px_rgba(76,29,36,0.7)] transition-transform duration-300 hover:scale-110"
       >
         <svg
           viewBox="0 0 448 512"

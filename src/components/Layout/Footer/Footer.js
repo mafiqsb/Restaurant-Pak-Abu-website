@@ -4,7 +4,7 @@ const Footer = () => {
       <div className="mx-auto flex max-w-[64rem] flex-wrap justify-between gap-10">
         <div className="max-w-[20rem]">
           <p className="m-0 mb-[0.8rem] font-display text-[1.6rem] font-bold">
-            Kopitiam <em className="italic text-[#f3e3b8]">Pak Abu</em>
+            Kopitiam <em className="italic text-[#f0e2cc]">Pak Abu</em>
           </p>
           <p className="m-0 text-[0.92rem] leading-[1.7] text-[rgba(244,237,222,0.78)]">
             Kopi, roti bakar dan masakan klasik sejak 1987. Meja marmar, cawan
@@ -90,9 +90,7 @@ const Footer = () => {
       <div className="mx-auto mt-[2.6rem] flex max-w-[64rem] flex-wrap justify-between gap-[0.8rem] border-t border-[rgba(244,237,222,0.18)] pt-[1.2rem] font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[rgba(244,237,222,0.6)]">
         <span>© 1987–2026 Kopitiam Pak Abu. Hak cipta terpelihara.</span>
         <span className="text-gold">Diperbuat di Melaka</span>
-        <span>
-          Foto: Ron hazli & pelbagai penulis, Wikimedia Commons / Flickr (CC)
-        </span>
+        <span>Foto: Pexels</span>
       </div>
     </footer>
   );

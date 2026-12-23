@@ -94,22 +94,27 @@ const Header = () => {
         <img
           src={mealsImage}
           alt="Meja penuh dengan hidangan kopitiam"
-          className="h-full w-full animate-kenburns object-cover contrast-[1.04] saturate-[0.92] sepia-[0.32]"
+          className="h-full w-full animate-kenburns object-cover"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(22,34,26,0.55)_0%,rgba(22,34,26,0.35)_45%,rgba(22,34,26,0.78)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(40,20,19,0.55)_0%,rgba(40,20,19,0.35)_45%,rgba(40,20,19,0.78)_100%)]"
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-paper">
           <p className="m-0 mb-4 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-gold max-[560px]:text-[0.6rem] max-[560px]:tracking-[0.18em]">
             Selamat Datang · Kopitiam Sejak 1987
           </p>
           <h1 className="m-0 max-w-full text-[clamp(2.1rem,7.5vw,5.5rem)] font-black leading-[1.05] tracking-[-0.01em] [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
-            Kopitiam <em className="font-bold italic text-[#f3e3b8]">Pak Abu</em>
+            Kopitiam <em className="font-bold italic text-[#f0e2cc]">Pak Abu</em>
           </h1>
-          <p className="mb-[1.9rem] mt-[1.1rem] max-w-[34rem] text-[1.05rem] leading-relaxed text-[rgba(244,237,222,0.9)] max-[560px]:mb-[1.5rem] max-[560px]:mt-[0.9rem] max-[560px]:text-[0.95rem]">
+          <p className="mb-[1.4rem] mt-[1.1rem] max-w-[34rem] text-[1.05rem] leading-relaxed text-[rgba(244,237,222,0.9)] max-[560px]:mb-[1.2rem] max-[560px]:mt-[0.9rem] max-[560px]:text-[0.95rem]">
             Kopi aroma, roti bakar &amp; masakan klasik, dihidang sepanjang hari.
           </p>
+          <span className="mb-[1.9rem] inline-flex items-center gap-[0.7rem] border border-gold/70 bg-green-dark/85 px-[1.4rem] py-[0.55rem] font-display text-[1.05rem] font-bold tracking-[0.04em] text-paper backdrop-blur-sm max-[560px]:mb-[1.5rem] max-[560px]:text-[0.92rem]">
+            <span aria-hidden className="text-gold">✦</span>
+            Melaka
+            <span aria-hidden className="text-gold">✦</span>
+          </span>
           <a
             href="#menu"
             className="border border-paper bg-paper px-[2.2rem] py-[0.85rem] font-mono text-[0.75rem] font-medium uppercase tracking-[0.24em] text-green-dark no-underline transition-colors hover:bg-transparent hover:text-paper"

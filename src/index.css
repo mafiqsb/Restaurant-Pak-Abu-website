@@ -9,11 +9,7 @@
 
   body {
     @apply m-0 bg-paper text-ink;
-    background-image: radial-gradient(
-      rgba(120, 95, 60, 0.06) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
