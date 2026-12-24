@@ -1,76 +1,53 @@
-import Reveal from '../UI/Reveal';
-import kayaToast from '../../assets/dishes/kaya-toast.jpg';
-import nasiLemak from '../../assets/dishes/nasi-lemak.jpg';
-import tehTarik from '../../assets/dishes/teh-tarik.jpg';
-import charKueyTeow from '../../assets/dishes/char-kuey-teow.jpg';
-
-const DISHES = [
-  {
-    img: kayaToast,
-    name: 'Roti Bakar Kaya',
-    note: 'Mentega & kaya homemade, dibakar atas arang',
-  },
-  {
-    img: nasiLemak,
-    name: 'Nasi Lemak Kampung',
-    note: 'Sambal pekat, ikan bilis, telur & timun',
-  },
-  {
-    img: tehTarik,
-    name: 'Teh Tarik',
-    note: 'Ditarik tinggi, berbuih, klasik',
-  },
-  {
-    img: charKueyTeow,
-    name: 'Char Kuey Teow',
-    note: 'Kuali panas, wok hei, terpaling mantap',
-  },
-];
+import { useState } from 'react';
+import { CATEGORIES } from '../../data/menu';
 
 const Menu = () => {
-  return (
-    <section id="menu" className="scroll-mt-24 bg-green px-[6vw] py-[5.5rem]">
-      <div className="mx-auto max-w-[68rem]">
-        <Reveal>
-          <div className="mb-[3.5rem] text-center">
-            <p className="m-0 mb-[0.8rem] font-mono text-[0.66rem] uppercase tracking-[0.3em] text-gold">
-              Dari Dapur
-            </p>
-            <h2 className="m-0 text-[clamp(2rem,5vw,3.2rem)] font-bold leading-[1.1] tracking-[-0.01em] text-paper">
-              Istimewa <em className="italic text-[#f0e2cc]">Kopitiam</em>
-            </h2>
-            <div aria-hidden className="mx-auto mt-[1.4rem] h-px w-[64px] bg-gold/70" />
-            <p className="mx-auto mt-[1.4rem] max-w-[34rem] text-[1rem] leading-[1.7] text-[rgba(244,237,222,0.72)]">
-              Resipi harian yang kekal sama sejak 1987 — dimasak segar, dihidang
-              panas.
-            </p>
-          </div>
-        </Reveal>
+  const [activeId, setActiveId] = useState(CATEGORIES[0].id);
+  const category = CATEGORIES.find((item) => item.id === activeId);
 
-        <div className="grid grid-cols-1 gap-[1.6rem] sm:grid-cols-2 lg:grid-cols-4">
-          {DISHES.map((dish, i) => (
-            <Reveal key={dish.name} delay={i * 100}>
-              <figure className="group m-0">
-                <div className="relative overflow-hidden">
-                  <img
-                    src={dish.img}
-                    alt={dish.name}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <figcaption className="absolute bottom-0 left-0 right-0 bg-[linear-gradient(to_top,rgba(76,29,36,0.92),rgba(76,29,36,0.55)_60%,transparent)] px-[1rem] pb-[1.1rem] pt-[2.4rem]">
-                    <p className="m-0 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">
-                      {dish.name}
-                    </p>
-                  </figcaption>
-                </div>
-                <p className="m-0 mt-[0.9rem] text-[0.9rem] italic leading-[1.6] text-[rgba(244,237,222,0.65)]">
-                  {dish.note}
-                </p>
-              </figure>
-            </Reveal>
+  return (
+    <section id="menu" className="scroll-mt-20 bg-arang px-[6vw] py-24 text-santan lg:py-32">
+      <div className="mx-auto max-w-[80rem]">
+        <h2 className="m-0 text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-none">Menu</h2>
+
+        <div className="mt-10 flex gap-8 overflow-x-auto border-b border-santan/20">
+          {CATEGORIES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === activeId}
+              onClick={() => setActiveId(item.id)}
+              className={`shrink-0 cursor-pointer border-0 border-b-2 border-solid bg-transparent px-0 pb-4 text-base transition-colors focus-visible:-outline-offset-2 focus-visible:outline-santan ${
+                item.id === activeId
+                  ? 'border-santan text-santan'
+                  : 'border-transparent text-santan/55 hover:text-santan'
+              }`}
+            >
+              {item.label}
+            </button>
           ))}
         </div>
+
+        <ul
+          key={category.id}
+          className="m-0 mt-12 grid animate-fade-up list-none grid-cols-2 gap-x-5 gap-y-12 p-0 lg:grid-cols-4 lg:gap-x-8"
+        >
+          {category.dishes.map((dish) => (
+            <li key={dish.name} className="group">
+              <div className="overflow-hidden">
+                <img
+                  src={dish.img}
+                  alt={dish.name}
+                  loading="lazy"
+                  className="block aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <h3 className="m-0 mt-4 text-2xl font-semibold leading-tight">{dish.name}</h3>
+              <p className="m-0 mt-2 text-sm leading-relaxed text-santan/65">{dish.note}</p>
+              {dish.tag && <p className="m-0 mt-2 text-sm italic text-santan/90">{dish.tag}</p>}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

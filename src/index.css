@@ -8,12 +8,12 @@
   }
 
   body {
-    @apply m-0 bg-paper text-ink;
+    @apply m-0 bg-santan text-arang;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    @apply bg-green text-paper;
+    @apply bg-cili text-santan;
   }
 
   h1,
@@ -24,5 +24,23 @@
 
   button {
     @apply font-body;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-cili;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

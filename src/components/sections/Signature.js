@@ -1,57 +1,58 @@
-import kopiO from '../../assets/dishes/kopi-o.jpg';
+import asamPedas from '../../assets/kampung/asam-pedas-tenggiri.jpg';
+import masakLemak from '../../assets/kampung/masak-lemak-daging-salai.jpg';
 import Reveal from '../UI/Reveal';
 
-const NOTES = [
-  'Biji kopi tempatan, digoreng sendiri setiap minggu',
-  'Ditapis guna sarung kain — cara atuk sejak 1987',
-  'Pekat, pahit-manis, dan selalu panas',
+const SIGNATURES = [
+  {
+    img: asamPedas,
+    name: 'Asam Pedas',
+    note: 'Kuah merah yang pekat, masam dari asam jawa dan wangi daun kesum. Sedap dimakan dengan nasi putih panas.',
+    ingredients: 'Asam jawa, cili kering, daun kesum, bendi',
+  },
+  {
+    img: masakLemak,
+    name: 'Masak Lemak Cili Api',
+    note: 'Santan segar dan kunyit hidup direneh bersama daging salai. Pedasnya datang perlahan, baunya sampai ke meja.',
+    ingredients: 'Santan, kunyit hidup, cili padi, serai',
+  },
 ];
 
-const Signature = () => {
-  return (
-    <section id="signature" className="scroll-mt-28 px-[6vw] pb-[5.5rem] pt-[1rem]">
-      <div className="mx-auto grid max-w-[72rem] grid-cols-1 items-center gap-[3rem] md:grid-cols-2 md:gap-[4.5rem]">
-        <Reveal>
-          <div className="overflow-hidden">
-            <img
-              src={kopiO}
-              alt="Kopi O dalam cawan kaca klasik"
-              className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-[1.03] md:aspect-[5/6]"
-            />
-          </div>
-        </Reveal>
+const Signature = () => (
+  <section id="signature" className="scroll-mt-20 px-[6vw] py-24 lg:py-32">
+    <div className="mx-auto max-w-[80rem]">
+      <h2 className="m-0 max-w-[36rem] text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.02]">
+        Dua lauk yang paling dicari
+      </h2>
 
-        <Reveal delay={120}>
-          <div>
-            <p className="m-0 font-mono text-[0.66rem] uppercase tracking-[0.3em] text-red">
-              Jom Rasa!
-            </p>
-            <h2 className="m-0 mt-[1rem] text-[clamp(2rem,5vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.01em]">
-              Kopi O <em className="italic text-green">Klasik</em>
-            </h2>
-            <p className="m-0 mt-[1.4rem] max-w-[30rem] text-[1.02rem] leading-[1.8] text-ink-2">
-              Kopi pertama yang dibuka setiap pagi di kopitiam ini. Biji pilihan
-              sendiri, rangkaian tradisi yang diwariskan tiga generasi.
-            </p>
-
-            <ul className="m-0 mt-[2rem] max-w-[28rem] list-none space-y-[1rem] p-0">
-              {NOTES.map((note) => (
-                <li key={note} className="flex items-start gap-[0.8rem]">
-                  <span
-                    aria-hidden
-                    className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-red"
-                  />
-                  <span className="text-[0.98rem] leading-[1.6] text-ink">
-                    {note}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+      <div className="mt-14 flex flex-col gap-20 lg:gap-28">
+        {SIGNATURES.map((item, i) => (
+          <Reveal key={item.name}>
+            <article className="grid items-center gap-8 md:grid-cols-12 md:gap-14">
+              <div className={`md:col-span-6 ${i % 2 ? 'md:order-2' : ''}`}>
+                <img
+                  src={item.img}
+                  alt={item.name}
+                  loading="lazy"
+                  className="block aspect-square w-full object-cover"
+                />
+              </div>
+              <div className="md:col-span-6">
+                <h3 className="m-0 text-[clamp(2rem,3.5vw,2.75rem)] font-semibold leading-tight">
+                  {item.name}
+                </h3>
+                <p className="m-0 mt-5 max-w-[26rem] text-lg leading-relaxed text-arang/75">
+                  {item.note}
+                </p>
+                <p className="m-0 mt-8 max-w-[26rem] border-t border-arang/20 pt-4 text-sm text-arang/60">
+                  {item.ingredients}
+                </p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Signature;

@@ -1,99 +1,36 @@
-const Footer = () => {
-  return (
-    <footer className="mt-16 border-t-[3px] border-double border-gold bg-green px-[6vw] pb-[1.6rem] pt-[3.2rem] text-paper">
-      <div className="mx-auto flex max-w-[64rem] flex-wrap justify-between gap-10">
-        <div className="max-w-[20rem]">
-          <p className="m-0 mb-[0.8rem] font-display text-[1.6rem] font-bold">
-            Kopitiam <em className="italic text-[#f0e2cc]">Pak Abu</em>
-          </p>
-          <p className="m-0 text-[0.92rem] leading-[1.7] text-[rgba(244,237,222,0.78)]">
-            Kopi, roti bakar dan masakan klasik sejak 1987. Meja marmar, cawan
-            kaca, dan resipi keluarga yang kekal sama.
-          </p>
-        </div>
+const SOCIALS = [
+  { href: 'https://www.instagram.com', label: 'Instagram' },
+  { href: 'https://www.facebook.com', label: 'Facebook' },
+];
 
+const Footer = () => (
+  <footer className="bg-arang px-[6vw] pb-24 pt-14 text-santan">
+    <div className="mx-auto max-w-[80rem]">
+      <div className="flex flex-wrap items-end justify-between gap-8">
         <div>
-          <h4 className="m-0 mb-[0.9rem] font-mono text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-gold">
-            Waktu Operasi
-          </h4>
-          <p className="my-[0.35rem] text-[0.9rem] leading-[1.55] text-[rgba(244,237,222,0.85)]">
-            Isnin – Jumaat · 7 pagi – 10 malam
-          </p>
-          <p className="my-[0.35rem] text-[0.9rem] leading-[1.55] text-[rgba(244,237,222,0.85)]">
-            Sabtu – Ahad · 7 pagi – 11 malam
-          </p>
-          <p className="my-[0.35rem] text-[0.9rem] italic leading-[1.55] text-[rgba(244,237,222,0.6)]">
-            Cuti umum: Dibuka sepanjang tahun
-          </p>
+          <p className="m-0 font-display text-4xl font-semibold">Kopitiam Pak Abu</p>
+          <p className="m-0 mt-2 text-santan/65">Masakan kampung dan kopi di Melaka.</p>
         </div>
-
-        <div>
-          <h4 className="m-0 mb-[0.9rem] font-mono text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-gold">
-            Hubungi Kami
-          </h4>
-          <p className="my-[0.35rem] text-[0.9rem] leading-[1.55] text-[rgba(244,237,222,0.85)]">
-            Lot 543, Jalan Pegaga 7,
-          </p>
-          <p className="my-[0.35rem] text-[0.9rem] leading-[1.55] text-[rgba(244,237,222,0.85)]">
-            Taman Austin, Melaka
-          </p>
-          <p className="my-[0.35rem] text-[0.9rem] leading-[1.55] text-[rgba(244,237,222,0.85)]">
+        <nav aria-label="Media sosial" className="flex gap-8">
+          {SOCIALS.map((social) => (
             <a
-              href="tel:0136328253"
-              className="border-b border-[rgba(244,237,222,0.35)] text-paper no-underline transition-colors hover:border-gold"
-            >
-              013-632 8253
-            </a>
-          </p>
-          <p className="my-[0.35rem] text-[0.9rem] leading-[1.55] text-[rgba(244,237,222,0.85)]">
-            <a
-              href="mailto:pakAbu@gmail.com"
-              className="border-b border-[rgba(244,237,222,0.35)] text-paper no-underline transition-colors hover:border-gold"
-            >
-              pakAbu@gmail.com
-            </a>
-          </p>
-        </div>
-        <div>
-          <h4 className="m-0 mb-[0.9rem] font-mono text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-gold">
-            Ikuti Kami
-          </h4>
-          <div className="flex flex-col gap-[0.45rem]">
-            <a
-              href="https://www.instagram.com"
+              key={social.label}
+              href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-fit border-b border-[rgba(244,237,222,0.35)] text-[0.9rem] text-paper no-underline transition-colors hover:border-gold"
+              className="text-santan/80 no-underline hover:text-santan"
             >
-              Instagram
+              {social.label}
             </a>
-            <a
-              href="https://www.facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-fit border-b border-[rgba(244,237,222,0.35)] text-[0.9rem] text-paper no-underline transition-colors hover:border-gold"
-            >
-              Facebook
-            </a>
-            <a
-              href="https://wa.me/60136328253"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-fit border-b border-[rgba(244,237,222,0.35)] text-[0.9rem] text-paper no-underline transition-colors hover:border-gold"
-            >
-              WhatsApp
-            </a>
-          </div>
-        </div>
+          ))}
+        </nav>
       </div>
-
-      <div className="mx-auto mt-[2.6rem] flex max-w-[64rem] flex-wrap justify-between gap-[0.8rem] border-t border-[rgba(244,237,222,0.18)] pt-[1.2rem] font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[rgba(244,237,222,0.6)]">
-        <span>© 1987–2026 Kopitiam Pak Abu. Hak cipta terpelihara.</span>
-        <span className="text-gold">Diperbuat di Melaka</span>
-        <span>Foto: Pexels</span>
+      <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-santan/20 pt-6 text-sm text-santan/50">
+        <span>© 1987–{new Date().getFullYear()} Kopitiam Pak Abu</span>
+        <span>Gambar lauk kampung dan kedai: hiasan janaan AI · Foto lain: Pexels</span>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

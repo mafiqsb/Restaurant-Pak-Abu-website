@@ -1,82 +1,60 @@
-import Reveal from '../UI/Reveal';
-
 const HOURS = [
   { day: 'Isnin – Jumaat', time: '7 pagi – 10 malam' },
   { day: 'Sabtu – Ahad', time: '7 pagi – 11 malam' },
-  { day: 'Cuti umum', time: 'Dibuka sepanjang tahun', highlight: true },
+  { day: 'Cuti umum', time: 'Dibuka sepanjang tahun' },
 ];
 
-const Visit = () => {
-  return (
-    <section id="visit" className="scroll-mt-28 px-[6vw] pb-[5.5rem] pt-[1rem]">
-      <div className="mx-auto max-w-[68rem]">
-        <div aria-hidden className="mb-[3.5rem] h-px w-full bg-line-strong" />
-        <div className="grid grid-cols-1 gap-[3rem] md:grid-cols-2 md:gap-[5rem]">
-          <Reveal>
-            <div>
-              <h2 className="m-0 mb-[1.6rem] font-mono text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-red">
-                Waktu Operasi
-              </h2>
-              <ul className="m-0 max-w-[24rem] list-none p-0">
-                {HOURS.map((row, i) => (
-                  <li
-                    key={row.day}
-                    className={`flex justify-between gap-4 py-[0.9rem] ${
-                      i > 0 ? 'border-t border-dashed border-line-strong' : ''
-                    }`}
-                  >
-                    <span className="text-[0.95rem] text-ink-2">{row.day}</span>
-                    <span
-                      className={`font-mono text-[0.88rem] ${
-                        row.highlight ? 'italic text-green' : 'text-ink'
-                      }`}
-                    >
-                      {row.time}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+const Visit = () => (
+  <section id="visit" className="scroll-mt-20 px-[6vw] py-24 lg:py-32">
+    <div className="mx-auto max-w-[80rem]">
+      <h2 className="m-0 text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-none">
+        Singgah makan
+      </h2>
 
-          <Reveal delay={120}>
-            <div>
-              <h2 className="m-0 mb-[1.6rem] font-mono text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-red">
-                Cari Kami
-              </h2>
-              <p className="m-0 text-[1.15rem] leading-[1.8] text-ink">
-                Lot 543, Jalan Pegaga 7,
-                <br />
-                Taman Austin, Melaka
-              </p>
-              <div className="mt-[1.6rem] flex flex-col gap-[0.6rem] font-mono text-[0.88rem]">
-                <a
-                  href="tel:0136328253"
-                  className="w-fit border-b border-line-strong text-ink no-underline transition-colors hover:border-green hover:text-green"
-                >
-                  013-632 8253
-                </a>
-                <a
-                  href="mailto:pakAbu@gmail.com"
-                  className="w-fit border-b border-line-strong text-ink no-underline transition-colors hover:border-green hover:text-green"
-                >
-                  pakAbu@gmail.com
-                </a>
-                <a
-                  href="https://wa.me/60136328253"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-[0.8rem] w-fit border border-green bg-green px-[1.6rem] py-[0.7rem] text-center font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-paper no-underline transition-colors hover:bg-transparent hover:text-green"
-                >
-                  Tempahan via WhatsApp
-                </a>
+      <div className="mt-12 grid gap-12 border-t border-arang/20 pt-10 md:grid-cols-3">
+        <div>
+          <h3 className="m-0 text-2xl font-semibold">Waktu operasi</h3>
+          <dl className="m-0 mt-5">
+            {HOURS.map((row) => (
+              <div key={row.day} className="mb-4">
+                <dt className="text-sm text-arang/60">{row.day}</dt>
+                <dd className="m-0">{row.time}</dd>
               </div>
-            </div>
-          </Reveal>
+            ))}
+          </dl>
+        </div>
+
+        <div>
+          <h3 className="m-0 text-2xl font-semibold">Alamat</h3>
+          <address className="mt-5 not-italic leading-relaxed">
+            Lot 543, Jalan Pegaga 7,
+            <br />
+            Taman Austin, Melaka
+          </address>
+        </div>
+
+        <div>
+          <h3 className="m-0 text-2xl font-semibold">Tempahan</h3>
+          <div className="mt-5 flex flex-col items-start gap-2">
+            <a href="tel:0136328253" className="text-arang hover:text-cili">
+              013-632 8253
+            </a>
+            <a href="mailto:pakAbu@gmail.com" className="text-arang hover:text-cili">
+              pakAbu@gmail.com
+            </a>
+          </div>
+          <a
+            href="https://wa.me/60136328253"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block bg-cili px-7 py-4 font-medium text-santan no-underline transition-colors hover:bg-cili-dark"
+          >
+            WhatsApp kami
+          </a>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Visit;

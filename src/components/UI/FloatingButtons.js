@@ -15,7 +15,7 @@ const FloatingButtons = () => {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Naik ke atas"
-        className={`fixed bottom-[5.5rem] right-5 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line-strong bg-panel font-mono text-base text-green shadow-[0_10px_30px_-12px_rgba(42,30,20,0.5)] transition-all duration-300 hover:border-green ${
+        className={`fixed bottom-[5.5rem] right-7 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-arang/20 bg-santan text-base text-cili shadow-lg transition-all duration-300 hover:border-cili ${
           showTop
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none translate-y-3 opacity-0'
@@ -29,7 +29,7 @@ const FloatingButtons = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp kami"
-        className="fixed bottom-5 right-5 z-20 inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold bg-green text-paper shadow-[0_14px_35px_-12px_rgba(76,29,36,0.7)] transition-transform duration-300 hover:scale-110"
+        className="fixed bottom-5 right-5 z-20 inline-flex h-14 w-14 items-center justify-center rounded-full bg-cili text-santan shadow-xl transition-transform duration-300 hover:scale-110"
       >
         <svg
           viewBox="0 0 448 512"

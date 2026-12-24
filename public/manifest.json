@@ -1,6 +1,6 @@
 {
   "short_name": "Kopitiam Pak Abu",
-  "name": "Kopitiam Pak Abu — Kopi, Roti & Klasik sejak 1987",
+  "name": "Kopitiam Pak Abu — Masakan Kampung & Kopi sejak 1987",
   "icons": [
     {
       "src": "favicon.png",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#1e4638",
-  "background_color": "#f4edde"
+  "theme_color": "#1b100b",
+  "background_color": "#f8f0df"
 }
